@@ -1,0 +1,48 @@
+# Build output
+build/
+cmake-build-*/
+out/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+.ninja_deps
+.ninja_log
+build.ninja
+
+# Compiled objects and binaries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.exe
+*.pdb
+*.ilk
+
+# Editor / IDE
+.vscode/
+.vs/
+.idea/
+*.code-workspace
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# VS Code C++ browse database
+.vscode/.browse.c_cpp.db*
+
+# Runtime data
+tasks.csv
+tasks_export.csv
+*.corrupt
+*.tmp
+
+# Extra build folders
+build-*/

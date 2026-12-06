@@ -1,0 +1,60 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 23, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "msys2-base",
+      "hidden": true,
+      "description": "Windows + MSYS2 UCRT64 GCC + Ninja. Puts the right g++ first on PATH so the old MinGW 6.3 is never picked up (at build time or at test run time).",
+      "generator": "Ninja",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_BUILD_TYPE": "Debug"
+      },
+      "environment": { "PATH": "C:/msys64/ucrt64/bin;$penv{PATH}" }
+    },
+    {
+      "name": "debug",
+      "inherits": "msys2-base",
+      "displayName": "Debug (tests, no coverage)",
+      "binaryDir": "${sourceDir}/build"
+    },
+    {
+      "name": "coverage",
+      "inherits": "msys2-base",
+      "displayName": "Debug + gcov coverage instrumentation",
+      "binaryDir": "${sourceDir}/build-coverage",
+      "cacheVariables": { "TASKMANAGER_ENABLE_COVERAGE": "ON" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "debug", "configurePreset": "debug" },
+    { "name": "coverage", "configurePreset": "coverage" },
+    {
+      "name": "coverage-report",
+      "configurePreset": "coverage",
+      "targets": ["coverage"],
+      "description": "Build, run all tests, write build-coverage/coverage/index.html"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "debug",
+      "configurePreset": "debug",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "unit",
+      "configurePreset": "debug",
+      "filter": { "include": { "label": "unit" } },
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "integration",
+      "configurePreset": "debug",
+      "filter": { "include": { "label": "integration" } },
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}
